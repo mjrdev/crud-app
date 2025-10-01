@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:3000
+
+### Health check
+GET {{baseUrl}}
+
+### Cria um veículo
+POST {{baseUrl}}/vehicles
+Content-Type: application/json
+
+{
+  "placa": "ABC1D24",
+  "chassi": "9BWZZZ377VT0042513",
+  "renavam": "123456789012",
+  "modelo": "Corolla",
+  "marca": "Toyota",
+  "ano": 2024
+}
+
+### Lista veículos
+GET {{baseUrl}}/vehicles
+
+### Busca veículo por id
+GET {{baseUrl}}/vehicles/2
+
+### Atualiza veículo
+PATCH {{baseUrl}}/vehicles/1
+Content-Type: application/json
+
+{
+  "modelo": "Corolla Altis",
+  "ano": 2025
+}
+
+### Remove veículo
+DELETE {{baseUrl}}/vehicles/1
+
+### Notifica veículo
+POST {{baseUrl}}/vehicles/1/notify
+Content-Type: application/json
+
+{
+  "message": "Sua revisão está agendada para amanhã."
+}
