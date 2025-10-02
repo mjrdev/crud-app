@@ -1,0 +1,46 @@
+<main class="page">
+  <section class="hero">
+    <h1>Garagem</h1>
+    <button type="button" class="refresh" (click)="loadVehicles()" [disabled]="isLoading()">
+      <span *ngIf="!isLoading(); else loadingLabel">Atualizar lista</span>
+    </button>
+    <ng-template #loadingLabel>Buscando veículos...</ng-template>
+  </section>
+
+  <section class="content">
+    <p class="status" *ngIf="isLoading()">Carregando veículos, aguarde um instante.</p>
+    <p class="status status--error" *ngIf="!isLoading() && errorMessage() as message">{{ message }}</p>
+    <p class="status status--empty" *ngIf="!isLoading() && !errorMessage() && !hasVehicles()">
+      Nenhum veículo disponível no momento.
+    </p>
+
+    <div class="grid" *ngIf="hasVehicles()">
+      <ng-container *ngFor="let vehicle of vehicles(); trackBy: trackByVehicle">
+        <article class="card">
+          <header class="card__header">
+            <span class="badge" *ngIf="vehicle.brand">{{ vehicle.brand }}</span>
+            <span class="badge badge--ghost" *ngIf="vehicle.model">{{ vehicle.model }}</span>
+          </header>
+
+          <h2 class="card__title">{{ resolveTitle(vehicle) }}</h2>
+
+          <ng-container *ngIf="resolveDetails(vehicle) as details; else defaultDetails">
+            <p class="details">{{ details }}</p>
+          </ng-container>
+          <ng-template #defaultDetails>
+            <p class="details details--muted">Detalhes em breve.</p>
+          </ng-template>
+
+          <ng-container *ngIf="extractMeta(vehicle) as metadata">
+            <dl class="meta" *ngIf="metadata.length > 0">
+              <div class="meta__item" *ngFor="let item of metadata">
+                <dt>{{ item.label }}</dt>
+                <dd>{{ item.value }}</dd>
+              </div>
+            </dl>
+          </ng-container>
+        </article>
+      </ng-container>
+    </div>
+  </section>
+</main>

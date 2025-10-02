@@ -1,6 +1,6 @@
-# CRUD de Veículos (NestJS + MySQL)
+# CRUD de Veículos (NestJS + MySQL + RabbitMQ)
 
-Aplicação NestJS construída segundo princípios de Domain-Driven Design (DDD) para gerenciar um cadastro de veículos. O serviço expõe um conjunto de endpoints REST para criar, listar, consultar, atualizar e remover veículos, persistindo os dados em MySQL (em produção) e usando SQLite em memória para os testes automatizados.
+Aplicação NestJS construída segundo princípios de Domain-Driven Design (DDD) para gerenciar um cadastro de veículos. O serviço expõe um conjunto de endpoints REST para criar, listar, consultar, atualizar e remover veículos, persistindo os dados em MySQL e usando SQLite em memória para os testes automatizados.
 
 ## Visão Geral da Arquitetura
 
@@ -26,11 +26,6 @@ Aplicação NestJS construída segundo princípios de Domain-Driven Design (DDD)
    ```bash
    docker compose down -v   # remove os volumes nomeados
    ```
-
-### Variáveis de ambiente relevantes
-
-- `RABBITMQ_URL` (padrão `amqp://localhost`)
-- `RABBITMQ_VEHICLE_NOTIFICATIONS_QUEUE` (padrão `vehicle.notifications`)
 
 ## Executando com Docker (recomendado)
 

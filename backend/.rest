@@ -8,10 +8,10 @@ POST {{baseUrl}}/vehicles
 Content-Type: application/json
 
 {
-  "placa": "ABC1D24",
-  "chassi": "9BWZZZ377VT0042513",
-  "renavam": "123456789012",
-  "modelo": "Corolla",
+  "placa": "ABC1D21",
+  "chassi": "9BWZZZ377VT0042523",
+  "renavam": "1234567839012",
+  "modelo": "Corolla Altis",
   "marca": "Toyota",
   "ano": 2024
 }
